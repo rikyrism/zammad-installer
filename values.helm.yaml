@@ -1,0 +1,85 @@
+nodeSelector: {}
+
+zammadConfig:
+  elasticsearch:
+    enabled: false
+  nginx:
+    nodeSelector: {}
+    replicas: 1
+    config:
+      proxy_read_timeout: 300
+      proxy_send_timeout: 300
+      proxy_connect_timeout: 60
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 100m
+        memory: 256Mi
+  railsserver:
+    nodeSelector: {}
+    replicas: 1
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1.5Gi
+      limits:
+        cpu: 1000m
+        memory: 2.5Gi
+  scheduler:
+    nodeSelector: {}
+    resources:
+      requests:
+        cpu: 200m
+        memory: 1Gi
+      limits:
+        cpu: 500m
+        memory: 1.5Gi
+  websocket:
+    nodeSelector: {}
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        cpu: 200m
+        memory: 512Mi
+
+elasticsearch:
+  enabled: false
+
+postgresql:
+  primary:
+    nodeSelector: {}
+    persistence:
+      size: 8Gi
+    resources:
+      requests:
+        cpu: 200m
+        memory: 768Mi
+      limits:
+        cpu: 800m
+        memory: 1.5Gi
+
+redis:
+  master:
+    nodeSelector: {}
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+
+memcached:
+  nodeSelector: {}
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+

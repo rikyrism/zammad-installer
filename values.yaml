@@ -1,0 +1,71 @@
+image:
+  repository: ghcr.io/zammad/zammad
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 8080
+
+securityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: Always
+  runAsGroup: 1000
+  runAsNonRoot: true
+  runAsUser: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+zammadConfig:
+  elasticsearch:
+    enabled: true
+    host: zammad-elasticsearch-master
+    port: 9200
+  memcached:
+    enabled: true
+    host: zammad-memcached
+    port: 11211
+  postgresql:
+    enabled: true
+    db: zammad_production
+    host: zammad-postgresql
+    user: zammad
+    pass: zammad
+    port: 5432
+    options: pool=50
+  redis:
+    enabled: true
+    host: zammad-redis-master
+    port: 6379
+    pass: zammad
+
+elasticsearch:
+  master:
+    persistence:
+      size: 8Gi
+      storageClass: gp3-immediate
+    replicaCount: 1
+
+postgresql:
+  auth:
+    database: zammad_production
+    username: zammad
+    password: zammad
+    postgresPassword: zammad
+  primary:
+    persistence:
+      size: 8Gi
+      storageClass: gp3-immediate
+
+redis:
+  architecture: standalone
+  auth:
+    password: zammad
+  persistence:
+    enabled: true
+    size: 8Gi
+    storageClass: gp3-immediate
+  master:
+    persistence:
+      storageClass: gp3-immediate
+
